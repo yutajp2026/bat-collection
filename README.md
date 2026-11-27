@@ -1,6 +1,7 @@
 # Bat collection
 
-ℹ️このリポジトリは[旧版](https://github.com/yutajapan2026/bat-collection)をインポートしたものです。
+> [!NOTE]
+> このリポジトリは[旧版](https://github.com/yutajapan2026/bat-collection)をインポートしたものです。
 
 exeファイル作成用
 
@@ -8,3 +9,4 @@ exeファイル作成用
 - sd.bat - https://github.com/yutajp2026/sd-diffusers
 - sll.bat - https://github.com/yutajp2026/super-llm-launcher
 - stl.bat - https://github.com/yutajp2026/super-tts-launcher
+- wsa_setup.bat - https://github.com/yutajp2026/WSAWithGApps
