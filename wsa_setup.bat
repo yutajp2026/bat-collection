@@ -8,7 +8,6 @@ set "ZIP_NAME=WSA_2407.40000.4.0_x64_Release-Nightly-with-magisk-30.6.30600.-sta
 set "ZIP_URL=https://github.com/yutajp2026/WSAWithGApps/releases/download/pre-2026.11.26/%ZIP_NAME%"
 set "ZIP_PATH=%TEMP%\%ZIP_NAME%"
 set "DEST=C:\Program Files"
-set "RUN_BAT=%DEST%\WSA_2407.40000.4.0_x64_Release-Nightly-with-magisk-30.6(30600)-stable-GApps-13.0-NoAmazon\Run.bat"
 
 net session >nul 2>&1
 if errorlevel 1 (
@@ -24,6 +23,14 @@ if errorlevel 1 (
 	exit /b 1
 )
 
+set "RUN_REL="
+for /f "delims=" %%F in ('tar.exe -tf "%ZIP_PATH%" ^| findstr.exe /i /e /c:"Run.bat"') do if not defined RUN_REL set "RUN_REL=%%F"
+if not defined RUN_REL (
+	echo Run.bat was not found in the release archive.
+	pause
+	exit /b 1
+)
+
 tar.exe -xf "%ZIP_PATH%" -C "%DEST%"
 if errorlevel 1 (
 	echo Extraction failed.
@@ -32,13 +39,17 @@ if errorlevel 1 (
 )
 
 echo Extraction completed in "%DEST%".
+set "RUN_BAT=%DEST%\%RUN_REL:/=\%"
 if not exist "%RUN_BAT%" (
 	echo Run.bat not found: "%RUN_BAT%"
 	pause
 	exit /b 1
 )
 
-title %RUN_BAT%
+del /q "%ZIP_PATH%" >nul 2>&1
+
+echo The existing WSA installation will be updated without uninstalling it.
+echo Do not uninstall WSA if you want to keep its data.
 call "%RUN_BAT%"
 if errorlevel 1 (
 	echo Run.bat failed.
