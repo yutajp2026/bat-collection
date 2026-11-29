@@ -5,7 +5,7 @@ title %0
 setlocal
 
 set "ZIP_NAME=WSA_2407.40000.4.0_x64_Release-Nightly-with-magisk-30.6.30600.-stable-GApps-13.0-NoAmazon.zip"
-set "ZIP_URL=https://github.com/yutajp2026/WSAWithGApps/releases/download/pre-2026.11.26/%ZIP_NAME%"
+set "ZIP_URL=https://github.com/yutajp2026/WSAWithGApps/releases/download/pre-2026.11.29/%ZIP_NAME%"
 set "ZIP_PATH=%TEMP%\%ZIP_NAME%"
 set "DEST=C:\Program Files"
 
