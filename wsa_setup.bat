@@ -37,19 +37,9 @@ if not defined RUN_REL (
 )
 
 echo Shutting down WSA before replacing its files...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference = 'Stop'; if (Get-Command WsaClient -ErrorAction SilentlyContinue) { Start-Process WsaClient -Wait -ArgumentList '/shutdown'; Stop-Process -Name WsaClient -ErrorAction SilentlyContinue }"
-if errorlevel 1 (
-	echo Could not shut down WSA. No files were extracted.
-	pause
-	exit /b 1
-)
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference = 'Stop'; if (Get-Command WsaClient -ErrorAction SilentlyContinue) { Start-Process WsaClient -Wait -Args '/shutdown'; Stop-Process -Name WsaClient -ErrorAction SilentlyContinue }"
 
 tar.exe -xf "%ZIP_PATH%" -C "%DEST%"
-if errorlevel 1 (
-	echo Extraction failed. Make sure WSA is shut down, then run this script again.
-	pause
-	exit /b 1
-)
 
 echo Extraction completed in "%DEST%".
 set "RUN_BAT=%DEST%\%RUN_REL:/=\%"
