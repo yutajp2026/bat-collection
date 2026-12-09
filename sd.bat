@@ -1,7 +1,7 @@
 ::[Bat To Exe Converter]
 ::
 ::YAwzoRdxOk+EWAjk
-::fBw5plQjdCyDJGyX8VAjFAJATQ+DAHi+S7EV7u7u/O+VsQAXRN42dY7c3/qHI+9z
+::fBw5plQjdCyDJGyX8VAjFAJATQ+DAHivFrAOpfv/ouaGt0MeXOctRIbW27OLbukQ5SU=
 ::YAwzuBVtJxjWCl3EqQJgSA==
 ::ZR4luwNxJguZRRnk
 ::Yhs/ulQjdF+5
@@ -14,8 +14,8 @@
 ::dAsiuh18IRvcCxnZtBJQ
 ::cRYluBh/LU+EWAnk
 ::YxY4rhs+aU+IeA==
-::cxY6rQJ7JhzQF1fEqQJhZksaHErSXA==
-::ZQ05rAF9IBncCkqN+0xwdVsFAlTMbCXqZg==
+::cxY6rQJ7JhzQF1fEqQJhZkoaHErSXA==
+::ZQ05rAF9IBncCkqN+0xwdVsFAlXMbCXqZg==
 ::ZQ05rAF9IAHYFVzEqQIDPBpWQAHCGGK8AKAP4ef1jw==
 ::eg0/rx1wNQPfEVWB+kM9LVsJDGQ=
 ::fBEirQZwNQPfEVWB+kM9LVsJDGQ=
@@ -26,7 +26,7 @@
 ::ZQ0/vhVqMQ3MEVWAtB9wSA==
 ::Zg8zqx1/OA3MEVWAtB9wSA==
 ::dhA7pRFwIByZRRnk
-::Zh4grVQjdCyDJGyX8VAjFAJATQ+DAHi+S7EV7u7u/O+VsQAXRN4sfJje2KGHbuUL7yU=
+::Zh4grVQjdCyDJGyX8VAjFAJATQ+DAHivFrAOpfv/ouaGt0MeXOctRJzfzbGMNeld713hFQ==
 ::YB416Ek+ZG8=
 ::
 ::
@@ -36,9 +36,9 @@ title Stable Diffusion
 python --version
 if not %errorlevel% == 0 (
     title Stable Diffusion - Pythonがインストールされていません
-    curl  -L -O "https://www.python.org/ftp/python/3.14.7/python-3.14.7-amd64.exe"
+    curl  -L -O "https://www.python.org/ftp/python/3.14.8/python-3.14.8-amd64.exe"
     echo msgbox "Pythonインストーラを開きます。「Add python.exe to PATH」へチェックを入れ、「Install Now」を選択してください。インストールできたらこのアプリをもう一度起動してください。" > %TEMP%/msgboxtest.vbs & %TEMP%/msgboxtest.vbs
-    start python-3.14.7-amd64.exe & exit
+    start python-3.14.8-amd64.exe & exit
 )
 reg query "HKLM\SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64" /v Version
 if errorlevel 1 (
