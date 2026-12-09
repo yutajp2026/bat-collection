@@ -32,29 +32,29 @@
 ::
 ::978f952a14a936cc963da21a135fa983
 @echo off
-title Stable Diffusion
+title Super SD Launcher
 python --version
 if not %errorlevel% == 0 (
-    title Stable Diffusion - Pythonがインストールされていません
+    title Super SD Launcher - Pythonがインストールされていません
     curl  -L -O "https://www.python.org/ftp/python/3.14.8/python-3.14.8-amd64.exe"
     echo msgbox "Pythonインストーラを開きます。「Add python.exe to PATH」へチェックを入れ、「Install Now」を選択してください。インストールできたらこのアプリをもう一度起動してください。" > %TEMP%/msgboxtest.vbs & %TEMP%/msgboxtest.vbs
     start python-3.14.8-amd64.exe & exit
 )
 reg query "HKLM\SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64" /v Version
 if errorlevel 1 (
-    title Stable Diffusion - Visual C++ Redistributableをインストールしています...
+    title Super SD Launcher - Visual C++ Redistributableをインストールしています...
     curl -L -O "https://aka.ms/vc14/vc_redist.x64.exe"
     start vc_redist.x64.exe
 )
 if not exist venv (
-    title Stable Diffusion - 仮想環境を作成しています...
+    title Super SD Launcher - 仮想環境を作成しています...
     python -m venv venv
 )
 call venv\Scripts\activate.bat
-title Stable Diffusion - pipを更新しています...
+title Super SD Launcher - pipを更新しています...
 python -m pip install -U pip
-title Stable Diffusion - パッケージをインストールしています...
+title Super SD Launcher - パッケージをインストールしています...
 pip install -r requirements.txt
-title Stable Diffusion - WebUIを起動しています...
+title Super SD Launcher - WebUIを起動しています...
 for /f "delims=" %%A in ('powershell -NoProfile -Command "(Get-Item 'sdwebui.exe').VersionInfo.FileVersion"') do set "VERSION=%%A"
 python main.py
