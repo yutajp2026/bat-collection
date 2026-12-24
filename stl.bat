@@ -54,7 +54,7 @@ if not exist venv (
 call venv\Scripts\activate.bat
 title Super TTS Launcher - パッケージを確認しています...
 python -m pip install -U pip
-pip install -U gradio google-genai elevenlabs pyopenjtalk https://github.com/VOICEVOX/voicevox_core/releases/download/0.17.1/voicevox_core-0.17.1-cp310-abi3-win_amd64.whl
+pip install -U gradio google-genai elevenlabs https://github.com/VOICEVOX/voicevox_core/releases/download/0.17.1/voicevox_core-0.17.1-cp310-abi3-win_amd64.whl
 nvidia-smi
 if %errorlevel% == 0 (
     set device=cuda
